@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Cafe Menu</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --card-bg: #141414;
+            --border-color: #333333;
+            --accent-color: #ffffff;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            margin-bottom: 0; /* Changed because footer handles the padding now */
+        }
+
+        /* Splash Screen Styling */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease-out, visibility 0.8s ease-out;
+        }
+
+        .splash-text {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: 1px;
+            animation: pulseText 1.5s infinite alternate;
+        }
+
+        .splash-hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        @keyframes pulseText {
+            0% { transform: scale(1); text-shadow: 0 0 10px rgba(255,255,255,0.1); }
+            100% { transform: scale(1.05); text-shadow: 0 0 25px rgba(255,255,255,0.5); }
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background-color: rgba(10, 10, 10, 0.95) !important;
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+            padding: 10px 0;
+        }
+        
+        .navbar-logo {
+            max-height: 45px; /* التحكم في حجم اللوجو */
+            object-fit: contain;
+        }
+
+        .search-container {
+            position: relative;
+            width: 100%;
+            max-width: 280px;
+        }
+
+        .search-container i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .search-input {
+            width: 100%;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 8px 40px 8px 15px;
+            border-radius: 25px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        /* Menu Styling */
+        .category-title {
+            font-weight: 800;
+            font-size: 1.8rem;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+            display: inline-block;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 15px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+        }
+
+        .item-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .item-price {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            background: #222;
+            padding: 5px 15px;
+            border-radius: 5px;
+        }
+
+        .flavor-list {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        /* Footer Address */
+        .chic-footer {
+            text-align: center;
+            padding: 40px 20px 100px 20px; /* 100px bottom padding to give space for floating button */
+            margin-top: 30px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .chic-footer h5 {
+            font-weight: 800;
+            color: var(--accent-color);
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .chic-footer p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        /* Floating Call Button */
+        .floating-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: pulseBtn 2s infinite;
+        }
+
+        .floating-btn:hover {
+            background-color: #e0e0e0;
+            color: var(--bg-color);
+            transform: translateX(-50%) scale(1.05);
+            text-decoration: none;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulseBtn {
+            0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 255, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+        }
+
+        /* Staggered animation delay */
+        .menu-item:nth-child(1) { animation-delay: 0.1s; }
+        .menu-item:nth-child(2) { animation-delay: 0.2s; }
+        .menu-item:nth-child(3) { animation-delay: 0.3s; }
+        .menu-item:nth-child(4) { animation-delay: 0.4s; }
+        .menu-item:nth-child(5) { animation-delay: 0.5s; }
+        .menu-item:nth-child(6) { animation-delay: 0.6s; }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 50px;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="splash-screen">
+        <div class="splash-text">الذكريات هنا بتتعاش</div>
+    </div>
+
+    <nav class="navbar navbar-dark sticky-top">
+        <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <a class="navbar-brand" href="#">
+                <img src="logo.png" alt="Cafe Logo" class="navbar-logo">
+            </a>
+            
+            <div class="search-container">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن مشروبك...">
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        
+        <div id="noResults" class="no-results">
+            <i class="fa-solid fa-face-frown fs-1 mb-3"></i>
+            <p>عفواً، لا يوجد مشروب بهذا الاسم.</p>
+        </div>
+
+        <div class="category-section">
+            <h2 class="category-title">المشروبات الساخنة (Hot Drinks)</h2>
+            <div class="row">
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">قهوة سنجل</span><span class="item-price">40 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">قهوة دبل</span><span class="item-price">50 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">قهوة فرنساوي سنجل</span><span class="item-price">50 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">قهوة فرنساوي دبل</span><span class="item-price">65 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">قهوة بندق سنجل</span><span class="item-price">55 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">قهوة بندق دبل</span><span class="item-price">65 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">قهوة فليفر</span><span class="item-price">70 ج.م</span></div></div>
+            </div>
+        </div>
+
+        <div class="category-section">
+            <h2 class="category-title">مشروبات أعشاب (Herbal Drinks)</h2>
+            <div class="row">
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">شاي</span><span class="item-price">25 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">ينسون</span><span class="item-price">25 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">كركديه</span><span class="item-price">25 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">شاي فليفر</span><span class="item-price">30 ج.م</span></div></div>
+            </div>
+        </div>
+
+        <div class="category-section">
+            <h2 class="category-title">مشروبات ساخنة خاصة (Special Hot Drinks)</h2>
+            <div class="row">
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">هوت سيدر</span><span class="item-price">50 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">هوت شوكليت ميديام</span><span class="item-price">70 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">هوت شوكليت لارج</span><span class="item-price">85 ج.م</span></div></div>
+            </div>
+        </div>
+
+        <div class="category-section">
+            <h2 class="category-title">قهوة إيطالي (Espresso Bar)</h2>
+            <div class="row">
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">اسبريسو سنجل</span><span class="item-price">50 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">اسبريسو دبل</span><span class="item-price">60 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">مكياتو سنجل</span><span class="item-price">55 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">مكياتو دبل</span><span class="item-price">65 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">لاتيه سنجل</span><span class="item-price">65 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">لاتيه دبل</span><span class="item-price">70 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">كابتشينو</span><span class="item-price">70 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">فلات وايت</span><span class="item-price">75 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">أمريكانو دبل</span><span class="item-price">60 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">كورتادو</span><span class="item-price">75 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">موكا</span><span class="item-price">75 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">سبانش لاتيه</span><span class="item-price">85 ج.م</span></div></div>
+            </div>
+        </div>
+
+        <div class="category-section">
+            <h2 class="category-title">المشروبات الباردة (Iced Drinks)</h2>
+            <div class="row">
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">آيس أمريكانو</span><span class="item-price">70 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">آيس لاتيه</span><span class="item-price">80 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">آيس موكا</span><span class="item-price">90 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">آيس سبانش لاتيه</span><span class="item-price">95 ج.م</span></div></div>
+            </div>
+        </div>
+
+        <div class="category-section">
+            <h2 class="category-title">مشروبات باردة خاصة (Cold Specials)</h2>
+            <div class="row">
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">فرابيه كلاسيك</span><span class="item-price">85 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">فرابيه فليفر</span><span class="item-price">90 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">سموذي</span><span class="item-price">90 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">ميلك شيك</span><span class="item-price">95 ج.م</span></div></div>
+            </div>
+        </div>
+
+        <div class="category-section">
+            <h2 class="category-title">مشروبات فريش (Fresh Drinks)</h2>
+            <div class="row">
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">لمون</span><span class="item-price">50 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">لمون نعناع</span><span class="item-price">55 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">سان شاين</span><span class="item-price">70 ج.م</span></div></div>
+            </div>
+        </div>
+
+        <div class="category-section">
+            <h2 class="category-title">مشروبات غازية وطاقة (Soft & Energy Drinks)</h2>
+            <div class="row">
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">صودا درينك</span><span class="item-price">40 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">ريد بول</span><span class="item-price">80 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">ريد بول ميكس</span><span class="item-price">100 ج.م</span></div></div>
+            </div>
+        </div>
+
+        <div class="category-section">
+            <h2 class="category-title">الحلويات (Desserts)</h2>
+            <div class="row">
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">سينابون</span><span class="item-price">85 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">وافل</span><span class="item-price">70 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">وافل ميكس</span><span class="item-price">80 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">ميني بان كيك</span><span class="item-price">75 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">مولتن كيك</span><span class="item-price">90 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">أم علي</span><span class="item-price">85 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">هاني كيك</span><span class="item-price">75 ج.م</span></div></div>
+                <div class="col-md-6"><div class="menu-item"><span class="item-name">كنافة</span><span class="item-price">90 ج.م</span></div></div>
+            </div>
+        </div>
+
+        <div class="category-section">
+            <h2 class="category-title">إضافات الفليفر (Add-ons)</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="menu-item d-block">
+                        <span class="item-name d-block mb-2">إضافات السموذي:</span>
+                        <div class="flavor-list">
+                            <i class="fa-solid fa-check text-white me-2 ms-2"></i>مكس بيري | بلو بيري | أناناس | خوخ | باشن فروت | مانجا | فراولة
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="menu-item d-block">
+                        <span class="item-name d-block mb-2">إضافات الميلك شيك:</span>
+                        <div class="flavor-list">
+                            <i class="fa-solid fa-check text-white me-2 ms-2"></i>كراميل | فانيليا | بندق | شوكليت | لوتس | أوريو
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="chic-footer">
+        <h5><i class="fa-solid fa-location-dot"></i> فرع الإسماعيلية</h5>
+        <p>شارع فوكس</p>
+    </div>
+
+    <a href="tel:01224694905" class="floating-btn">
+        <i class="fa-solid fa-phone-flip"></i> اطلب الآن
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Splash Screen Logic
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('splash-screen').classList.add('splash-hidden');
+            }, 2000); // الشاشة هتفضل ثانيتين وبعدين تختفي
+        });
+
+        // Search Filter Logic
+        document.getElementById('searchInput').addEventListener('keyup', function() {
+            let filter = this.value.toLowerCase();
+            let categories = document.querySelectorAll('.category-section');
+            let hasAnyResult = false;
+
+            categories.forEach(function(category) {
+                let items = category.querySelectorAll('.col-md-6');
+                let hasVisibleItem = false;
+
+                items.forEach(function(item) {
+                    let itemName = item.querySelector('.item-name').innerText.toLowerCase();
+                    if (itemName.includes(filter)) {
+                        item.style.display = "";
+                        hasVisibleItem = true;
+                        hasAnyResult = true;
+                    } else {
+                        item.style.display = "none";
+                    }
+                });
+
+                if (hasVisibleItem) {
+                    category.style.display = "";
+                } else {
+                    category.style.display = "none";
+                }
+            });
+
+            document.getElementById('noResults').style.display = hasAnyResult || filter === '' ? 'none' : 'block';
+        });
+    </script>
+</body>
+</html>
